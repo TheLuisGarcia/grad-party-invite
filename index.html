@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You're Invited! 🎓 Graduation Party</title>
+  <style>
+    :root {
+      /* ====== EDIT YOUR COLORS HERE ====== */
+      --primary: #1e3a8a;      /* deep school blue */
+      --accent:  #f5b700;      /* gold */
+      --bg:      #f7f9fc;
+      --card:    #ffffff;
+      --text:    #1f2937;
+      --muted:   #6b7280;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      color: #fff;
+      background:
+        linear-gradient(135deg, rgba(30,58,138,0.92), rgba(30,58,138,0.75)),
+        radial-gradient(circle at 20% 20%, rgba(245,183,0,0.35), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(245,183,0,0.25), transparent 40%),
+        var(--primary);
+      overflow: hidden;
+    }
+
+    .cap {
+      font-size: 4.5rem;
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .hero .eyebrow {
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.25);
+    }
+
+    .hero .subtitle {
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      opacity: 0.95;
+      max-width: 600px;
+    }
+
+    .hero .year {
+      display: inline-block;
+      margin-top: 1.5rem;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      border: 3px solid var(--accent);
+      border-radius: 999px;
+      padding: 0.25rem 2rem;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 1.5rem;
+      font-size: 0.85rem;
+      opacity: 0.8;
+      animation: float 2s ease-in-out infinite;
+    }
+
+    /* ---------- Details ---------- */
+    .section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section h2 {
+      text-align: center;
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 2rem;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .detail-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 1.75rem;
+      text-align: center;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.06);
+      border-top: 4px solid var(--accent);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .detail-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+    }
+    .detail-card .icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .detail-card h3 { color: var(--primary); margin-bottom: 0.35rem; }
+    .detail-card p { color: var(--muted); }
+
+    /* ---------- RSVP ---------- */
+    .rsvp {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 2.5rem;
+      max-width: 560px;
+      margin: 0 auto;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    }
+
+    .form-row { margin-bottom: 1.25rem; }
+    .form-row label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+    .form-row input,
+    .form-row select,
+    .form-row textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.2s ease;
+    }
+    .form-row input:focus,
+    .form-row select:focus,
+    .form-row textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.9rem;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+    .btn:hover { background: #16307a; }
+    .btn:active { transform: scale(0.98); }
+
+    .confirmation {
+      display: none;
+      text-align: center;
+      padding: 1rem;
+    }
+    .confirmation .check { font-size: 3rem; }
+    .confirmation h3 { color: var(--primary); margin: 0.5rem 0; }
+
+    .saved-list {
+      max-width: 560px;
+      margin: 1.5rem auto 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .saved-list h4 { color: var(--primary); margin-bottom: 0.5rem; }
+    .saved-list ul { list-style: none; }
+    .saved-list li {
+      background: var(--card);
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 0.4rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .saved-list .yes { color: #16a34a; font-weight: 600; }
+    .saved-list .no { color: #dc2626; font-weight: 600; }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="cap">🎓</div>
+    <p class="eyebrow">You're Invited</p>
+    <!-- EDIT: graduate's name -->
+    <h1>Alex's Graduation Party</h1>
+    <!-- EDIT: short tagline -->
+    <p class="subtitle">Come celebrate the next big chapter — food, friends, and a whole lot of fun!</p>
+    <span class="year">Class of 2026</span>
+    <div class="scroll-hint">↓ Scroll for details</div>
+  </header>
+
+  <!-- ============ DETAILS ============ -->
+  <section class="section">
+    <h2>The Details</h2>
+    <div class="details-grid">
+      <div class="detail-card">
+        <div class="icon">📅</div>
+        <h3>When</h3>
+        <!-- EDIT: date & time -->
+        <p>Saturday, June 20th<br />4:00 PM – 8:00 PM</p>
+      </div>
+      <div class="detail-card">
+        <div class="icon">📍</div>
+        <h3>Where</h3>
+        <!-- EDIT: location -->
+        <p>123 Celebration Lane<br />Houston, TX</p>
+      </div>
+      <div class="detail-card">
+        <div class="icon">🍔</div>
+        <h3>What to Expect</h3>
+        <!-- EDIT: details -->
+        <p>BBQ dinner, music,<br />games & dessert bar</p>
+      </div>
+      <div class="detail-card">
+        <div class="icon">🎁</div>
+        <h3>Note</h3>
+        <!-- EDIT: gift note / dress code / anything -->
+        <p>Your presence is the<br />only present needed!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RSVP ============ -->
+  <section class="section">
+    <h2>RSVP</h2>
+    <div class="rsvp">
+      <form id="rsvpForm">
+        <div class="form-row">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" required placeholder="Jane Doe" />
+        </div>
+        <div class="form-row">
+          <label for="attending">Will you be there?</label>
+          <select id="attending" name="attending" required>
+            <option value="">Choose one…</option>
+            <option value="Yes">Yes, I'll be there! 🎉</option>
+            <option value="No">Sorry, can't make it 😢</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="guests">Number of guests (including you)</label>
+          <input type="number" id="guests" name="guests" min="1" value="1" />
+        </div>
+        <div class="form-row">
+          <label for="message">A note for the grad (optional)</label>
+          <textarea id="message" name="message" rows="3" placeholder="Congrats! Can't wait to celebrate 🎓"></textarea>
+        </div>
+        <button type="submit" class="btn">Send RSVP</button>
+      </form>
+
+      <div class="confirmation" id="confirmation">
+        <div class="check">✅</div>
+        <h3>Thank you!</h3>
+        <p id="confirmText">Your RSVP has been recorded.</p>
+        <button class="btn" style="margin-top:1rem;" onclick="resetForm()">Submit another response</button>
+      </div>
+    </div>
+
+    <!-- Live list of RSVPs saved in this browser -->
+    <div class="saved-list" id="savedList"></div>
+  </section>
+
+  <footer>
+    <p>Made with 🎓 for Alex's big day · Hope to see you there!</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('rsvpForm');
+    const confirmation = document.getElementById('confirmation');
+    const confirmText = document.getElementById('confirmText');
+    const savedListEl = document.getElementById('savedList');
+    const STORAGE_KEY = 'gradPartyRSVPs';
+
+    function getRSVPs() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    }
+
+    function saveRSVP(entry) {
+      const list = getRSVPs();
+      list.push(entry);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function renderSaved() {
+      const list = getRSVPs();
+      if (list.length === 0) { savedListEl.innerHTML = ''; return; }
+      const items = list.map(r => {
+        const cls = r.attending === 'Yes' ? 'yes' : 'no';
+        const label = r.attending === 'Yes' ? 'Attending' : 'Not attending';
+        const guestText = r.attending === 'Yes' ? ` · ${r.guests} guest(s)` : '';
+        return `<li><strong>${escapeHtml(r.name)}</strong> — <span class="${cls}">${label}</span>${guestText}</li>`;
+      }).join('');
+      savedListEl.innerHTML = `<h4>Responses so far (${list.length})</h4><ul>${items}</ul>`;
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const entry = {
+        name: form.name.value.trim(),
+        attending: form.attending.value,
+        guests: form.guests.value,
+        message: form.message.value.trim(),
+        date: new Date().toISOString()
+      };
+      saveRSVP(entry);
+
+      confirmText.textContent = entry.attending === 'Yes'
+        ? `See you there, ${entry.name}! 🎉`
+        : `Thanks for letting us know, ${entry.name}. You'll be missed!`;
+
+      form.style.display = 'none';
+      confirmation.style.display = 'block';
+      renderSaved();
+    });
+
+    function resetForm() {
+      form.reset();
+      form.style.display = 'block';
+      confirmation.style.display = 'none';
+    }
+
+    // Show any previously saved responses on load
+    renderSaved();
+  </script>
+</body>
+</html>
